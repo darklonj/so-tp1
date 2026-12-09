@@ -1,24 +1,15 @@
 #!/bin/bash
 
-while read campo1 palavra; do
-	tamanho=${#palavra}
-	for((i=1; i<=tamanho; i++));do
-	abvr=${palavra:0:i}
-	match=0
-		while read freq outraPalavra; do
+> abreviaturas_truncagem.txt
 
-			if [[ "$outraPalavra" != "$palavra" && 	"$outraPalavra" == "$abvr"* ]]; then
-			match=1
-			break		
-			fi
-		
-		done < top10.txt
-		
-		if [[ $match -eq 0 ]]; then
-		echo -e "${abvr}\t${palavra}"
-		break
-		fi
-		
-	done	
-
-done < top10.txt > abreviaturas_truncagem.txt
+while read -r freq palavra; do
+    abvr=$palavra
+    for ((i=1; i<${#palavra}; i++)); do
+        candidato=${palavra:0:i}
+        if ! cut -f1 abreviaturas_truncagem.txt | grep -qxF -- "$candidato"; then
+            abvr=$candidato
+            break
+        fi
+    done
+    printf '%s\t%s\n' "$abvr" "$palavra" >> abreviaturas_truncagem.txt
+done < top100.txt
