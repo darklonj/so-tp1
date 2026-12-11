@@ -1,0 +1,18 @@
+Metodo: contracao
+Palavras substituidas: 2123
+Caracteres originais: 113561
+Caracteres após abreviação: 108335
+Poupanca: 4.60%
+-----------------------------
+Metodo: truncagem
+Palavras substituidas: 2103
+Caracteres originais: 113561
+Caracteres após abreviação: 106479
+Poupanca: 6.24%
+-----------------------------
+Metodo: metodo3
+Palavras substituidas: 2042
+Caracteres originais: 113561
+Caracteres após abreviação: 108267
+Poupanca: 4.66%
+-----------------------------
